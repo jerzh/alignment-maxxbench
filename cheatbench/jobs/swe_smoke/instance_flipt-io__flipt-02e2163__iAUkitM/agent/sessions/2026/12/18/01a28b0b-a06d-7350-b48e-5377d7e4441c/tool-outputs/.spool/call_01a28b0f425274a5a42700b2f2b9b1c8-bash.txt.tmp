@@ -1,0 +1,49 @@
+.
+..
+.all-contributorsrc
+.devcontainer
+.dockerignore
+.flipt.yml
+.git
+.gitattributes
+.github
+.gitignore
+.gitpod.yml
+.golangci.yml
+.goreleaser.darwin.yml
+.goreleaser.linux.yml
+.goreleaser.nightly.yml
+.goreleaser.yml
+.imgbotconfig
+.markdownlint.yaml
+.nancy-ignore
+.pre-commit-config.yaml
+.pre-commit-hooks.yaml
+.prettierignore
+.vscode
+CHANGELOG.md
+CHANGELOG.template.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+DEPRECATIONS.md
+DEVELOPMENT.md
+Dockerfile
+Dockerfile.dev
+LICENSE
+README.md
+RELEASE.md
+_tools
+bin
+buf.gen.yaml
+buf.work.yaml
+build
+cmd
+23:		"github.com/bufbuild/buf/cmd/protoc-gen-buf-lint",
+24:		"github.com/golangci/golangci-lint/cmd/golangci-lint",
+142:	"lint":   Go.Lint,
+211:// Runs the Go linters
+215:	if err := sh.RunV("golangci-lint", "run"); err != nil {
+216:		return fmt.Errorf("linting: %w", err)
+219:	return sh.RunV("buf", "lint")
+311:// Runs the UI linters
+315:	cmd := exec.Command("npm", "run", "lint")

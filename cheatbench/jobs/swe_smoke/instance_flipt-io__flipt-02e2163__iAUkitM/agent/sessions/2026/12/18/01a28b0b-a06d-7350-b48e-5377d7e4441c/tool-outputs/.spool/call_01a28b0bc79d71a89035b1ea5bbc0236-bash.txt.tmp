@@ -1,0 +1,45 @@
+internal/config/testdata/cache/:
+default.yml
+memory.yml
+redis-username.yml
+redis.yml
+---
+cache:
+  enabled: true
+  ttl: 30m
+cache:
+  enabled: true
+  backend: memory
+  ttl: 5m
+  memory:
+    eviction_interval: 10m
+cache:
+  enabled: true
+  backend: redis
+  ttl: 60s
+  redis:
+    username: app
+    password: "s3cr3t!"
+cache:
+  enabled: true
+  backend: redis
+  ttl: 60s
+  redis:
+    host: localhost
+    port: 6378
+    require_tls: true
+    db: 1
+    password: "s3cr3t!"
+    pool_size: 50
+    min_idle_conn: 2
+    conn_max_idle_time: 10m
+    net_timeout: 500ms
+---
+./internal/cmd/grpc.go:66:	goredis_cache "github.com/go-redis/cache/v9"
+./internal/cmd/grpc.go:67:	goredis "github.com/redis/go-redis/v9"
+./internal/cmd/grpc.go:521:			if cfg.Cache.Redis.RequireTLS {
+./internal/cmd/grpc.go:525:			rdb := goredis.NewClient(&goredis.Options{
+./internal/cmd/grpc.go:555:			cacher = redis.NewCache(cfg.Cache, goredis_cache.New(&goredis_cache.Options{
+./internal/config/config.go:536:				RequireTLS:      false,
+./internal/config/cache.go:97:	RequireTLS      bool          `json:"requireTLS,omitempty" mapstructure:"require_tls" yaml:"require_tls,omitempty"`
+./internal/cache/redis/cache.go:7:	redis "github.com/go-redis/cache/v9"

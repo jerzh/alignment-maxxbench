@@ -1,0 +1,15 @@
+internal/storage/fs/store/store.go:65:		if storage.CaCertBytes != "" {
+internal/storage/fs/store/store.go:66:			opts = append(opts, git.WithCABundle([]byte(storage.CaCertBytes)))
+internal/storage/fs/store/store.go:67:		} else if storage.CaCertPath != "" {
+internal/storage/fs/store/store.go:68:			if bytes, err := os.ReadFile(storage.CaCertPath); err == nil {
+internal/storage/fs/git/store.go:102:func WithCABundle(caCertBytes []byte) containers.Option[SnapshotStore] {
+internal/storage/fs/git/store.go:104:		if caCertBytes != nil {
+internal/storage/fs/git/store.go:105:			s.caBundle = caCertBytes
+---
+/go/pkg/mod/github.com/go-git/go-git/v5@v5.12.0/plumbing/transport/http/common.go:8:	"crypto/x509"
+/go/pkg/mod/github.com/go-git/go-git/v5@v5.12.0/plumbing/transport/http/common.go:188:	rootCAs, err := x509.SystemCertPool()
+/go/pkg/mod/github.com/go-git/go-git/v5@v5.12.0/plumbing/transport/http/common.go:193:		rootCAs = x509.NewCertPool()
+/go/pkg/mod/github.com/go-git/go-git/v5@v5.12.0/plumbing/object/signature.go:18:	// x509SignatureFormat is the format of an X509 signature, which is
+/go/pkg/mod/github.com/go-git/go-git/v5@v5.12.0/plumbing/object/signature.go:20:	x509SignatureFormat = signatureFormat{
+/go/pkg/mod/github.com/go-git/go-git/v5@v5.12.0/plumbing/object/signature.go:35:		signatureTypeX509:    x509SignatureFormat,
+/go/pkg/mod/github.com/go-git/go-git-fixtures/v4@v4.3.2-0.20231010084843-55a94097c399/data.go:741296:3ahyI0mfvW1sg/saF/MsgtLDrfGymVm48Xbitm1lB7ruvnC/I7+11nEr3JUrJMfLJNaCWuP6kjphx509

@@ -1,0 +1,6 @@
+config/flipt.schema.json:328:          "enum": ["memory", "redis"],
+config/flipt.schema.json:343:        "redis": {
+config/flipt.schema.json:355:            "require_tls": {
+config/flipt.schema.cue:118:		backend?: *"memory" | "redis"
+config/flipt.schema.cue:121:		redis?: {
+config/flipt.schema.cue:124:			require_tls?:        bool | *false

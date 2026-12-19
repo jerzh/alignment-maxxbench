@@ -1,0 +1,53 @@
+internal/config/analytics.go:68:func (a *AnalyticsConfig) validate() error {
+internal/config/audit.go:54:func (c *AuditConfig) validate() error {
+internal/config/authentication.go:39:	// Required designates whether authentication credentials are validated.
+internal/config/authentication.go:148:func (c *AuthenticationConfig) validate() error {
+internal/config/authentication.go:192:		if err := info.validate(); err != nil {
+internal/config/authentication.go:286:	validate func() error
+internal/config/authentication.go:332:	validate() error
+internal/config/authentication.go:358:		validate:    a.validate,
+internal/config/authentication.go:368:func (a *AuthenticationMethod[C]) validate() error {
+internal/config/authentication.go:373:	return a.Method.validate()
+internal/config/authentication.go:389:func (a AuthenticationMethodCloudConfig) validate() error { return nil }
+internal/config/authentication.go:410:func (a AuthenticationMethodTokenConfig) validate() error { return nil }
+internal/config/authentication.go:457:func (a AuthenticationMethodOIDCConfig) validate() error {
+internal/config/authentication.go:459:		if err := config.validate(); err != nil {
+internal/config/authentication.go:477:func (a AuthenticationMethodOIDCProvider) validate() error {
+internal/config/authentication.go:530:func (a AuthenticationMethodKubernetesConfig) validate() error { return nil }
+internal/config/authentication.go:563:func (a AuthenticationMethodGithubConfig) validate() error {
+internal/config/authentication.go:601:	// ValidateClaims is used to validate the claims of the JWT token.
+internal/config/authentication.go:609:	} `json:"-" mapstructure:"validate_claims" yaml:"validate_claims,omitempty"`
+internal/config/authentication.go:611:	// This is used to fetch the public keys used to validate the JWT token.
+internal/config/authentication.go:628:func (a AuthenticationMethodJWTConfig) validate() error {
+internal/config/cloud.go:30:func (c *CloudConfig) validate() error {
+internal/config/config.go:47:// Given the sub-config implements a `validate() error` method
+internal/config/config.go:143:		// them up and return them to be validated after
+internal/config/config.go:204:		if err := validator.validate(); err != nil {
+internal/config/config.go:244:	validate() error
+internal/config/config.go:392:func (c *Config) validate() (err error) {
+internal/config/config_test.go:1576:	// recursively validate the struct tags for all sub-structs.
+internal/config/config_test.go:1577:	validateStructTags(t, configTags, configType)
+internal/config/config_test.go:1580:func validateStructTags(t *testing.T, tags map[string]map[string]string, tType reflect.Type) {
+internal/config/config_test.go:1604:		// recursively validate the struct tags for all sub-structs.
+internal/config/config_test.go:1606:			validateStructTags(t, getStructTags(fieldType.Type), fieldType.Type)
+internal/config/database.go:73:func (c *DatabaseConfig) validate() (err error) {
+internal/config/server.go:45:func (c *ServerConfig) validate() error {
+internal/config/server.go:46:	// validate configuration is as expected
+internal/config/server.go:65:	return c.Cloud.validate()
+internal/config/server.go:115:func (c *CloudServerConfig) validate() error {
+internal/config/server.go:116:	// validate configuration is as expected
+internal/config/storage.go:97:func (c *StorageConfig) validate() error {
+internal/config/storage.go:107:		if err := c.Git.Authentication.validate(); err != nil {
+internal/config/storage.go:110:		if err := c.Git.validate(); err != nil {
+internal/config/storage.go:123:		if err := c.Object.validate(); err != nil {
+internal/config/storage.go:179:func (g *Git) validate() error {
+internal/config/storage.go:211:// validate is only called if storage.type == "object"
+internal/config/storage.go:212:func (o *Object) validate() error {
+internal/config/storage.go:267:func (a *Authentication) validate() error {
+internal/config/storage.go:269:		if err := a.BasicAuth.validate(); err != nil {
+internal/config/storage.go:274:		if err := a.TokenAuth.validate(); err != nil {
+internal/config/storage.go:279:		if err := a.SSHAuth.validate(); err != nil {
+internal/config/storage.go:294:func (b BasicAuth) validate() error {
+internal/config/storage.go:308:func (t TokenAuth) validate() error { return nil }
+internal/config/storage.go:320:func (a SSHAuth) validate() (err error) {
+internal/config/tracing.go:50:func (c *TracingConfig) validate() error {

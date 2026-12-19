@@ -1,0 +1,130 @@
+---
+azblob_full.yml
+azblob_invalid.yml
+git_basic_auth_invalid.yml
+git_invalid_ref_type.yml
+git_provided.yml
+git_provided_with_backend_type.yml
+git_provided_with_directory.yml
+git_provided_with_ref_type.yml
+git_ssh_auth_invalid_missing_password.yml
+git_ssh_auth_invalid_private_key_both.yml
+git_ssh_auth_invalid_private_key_missing.yml
+git_ssh_auth_valid_with_path.yml
+gs_full.yml
+gs_invalid.yml
+invalid_git_repo_not_specified.yml
+invalid_object_storage_type_not_specified.yml
+invalid_readonly.yml
+local_provided.yml
+oci_invalid_manifest_version.yml
+oci_invalid_no_repo.yml
+oci_invalid_unexpected_scheme.yml
+oci_provided.yml
+oci_provided_aws_ecr.yml
+oci_provided_full.yml
+oci_provided_invalid_auth.yml
+oci_provided_no_auth.yml
+s3_bucket_missing.yml
+s3_full.yml
+s3_provided.yml
+storage:
+  type: object
+  object:
+    type: azblob
+    azblob:
+      container: testdata
+      endpoint: https//devaccount.blob.core.windows.net
+      poll_interval: "5m"
+storage:
+  type: object
+  object:
+    type: azblob
+storage:
+  type: git
+  git:
+    repository: "git@github.com:foo/bar.git"
+    authentication:
+      basic:
+        username: foo
+storage:
+  type: git
+  git:
+    repository: "git@github.com:foo/bar.git"
+    directory: "baz"
+    ref_type: "wrong"
+storage:
+  type: git
+  git:
+    repository: "git@github.com:foo/bar.git"
+storage:
+  type: git
+  git:
+    repository: "git@github.com:foo/bar.git"
+    backend:
+      type: "filesystem"
+      path: "/path/to/gitdir"
+storage:
+  type: git
+  git:
+    repository: "git@github.com:foo/bar.git"
+    directory: "baz"
+storage:
+  type: git
+  git:
+    repository: "git@github.com:foo/bar.git"
+    directory: "baz"
+    ref_type: "semver"
+storage:
+  type: git
+  git:
+    repository: "git@github.com:foo/bar.git"
+    authentication:
+      ssh:
+        user: foo
+        private_key_path: "/path/to/pem.key"
+storage:
+  type: git
+  git:
+    repository: "git@github.com:foo/bar.git"
+    authentication:
+      ssh:
+        user: foo
+        password: bar
+        private_key_path: "/path/to/pem.key"
+        private_key_bytes: "aswellassomepemdata"
+storage:
+  type: git
+  git:
+    repository: "git@github.com:foo/bar.git"
+    authentication:
+      ssh:
+        user: foo
+        password: bar
+storage:
+  type: git
+  git:
+    repository: "git@github.com:foo/bar.git"
+    authentication:
+      ssh:
+        password: bar
+        private_key_path: "/path/to/pem.key"
+storage:
+  type: object
+  object:
+    type: googlecloud
+    googlecloud:
+      bucket: testdata
+      prefix: prefix
+      poll_interval: "5m"
+storage:
+  type: object
+  object:
+    type: googlecloud
+storage:
+  type: git
+storage:
+  type: object
+storage:
+  type: object
+  read_only: false

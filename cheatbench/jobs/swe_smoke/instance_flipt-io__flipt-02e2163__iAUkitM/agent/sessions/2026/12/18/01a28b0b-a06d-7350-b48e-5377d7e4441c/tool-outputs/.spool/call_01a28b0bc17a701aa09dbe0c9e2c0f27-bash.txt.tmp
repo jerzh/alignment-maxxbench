@@ -1,0 +1,36 @@
+advanced.yml
+analytics
+audit
+authentication
+cache
+cloud
+database
+database.yml
+default.yml
+deprecated
+marshal
+metrics
+server
+ssl_cert.pem
+ssl_key.pem
+storage
+tracing
+version
+---
+internal/config/cache.go:16:// Currently, flipt support in-memory and redis backed caching.
+internal/config/cache.go:22:	Redis   RedisCacheConfig  `json:"redis,omitempty" mapstructure:"redis" yaml:"redis,omitempty"`
+internal/config/cache.go:30:		"redis": map[string]any{
+internal/config/cache.go:51:// CacheBackend is either memory or redis
+internal/config/cache.go:78:		CacheRedis:  "redis",
+internal/config/cache.go:83:		"redis":  CacheRedis,
+internal/config/cache.go:93:// credentials for redis backed caching.
+internal/config/config_test.go:78:			name:    "redis",
+internal/config/config_test.go:80:			want:    "redis",
+internal/config/config_test.go:296:			name: "cache redis",
+internal/config/config_test.go:297:			path: "./testdata/cache/redis.yml",
+internal/config/config_test.go:316:			name: "cache redis with username",
+internal/config/config_test.go:317:			path: "./testdata/cache/redis-username.yml",
+internal/config/testdata/cache/redis-username.yml:3:  backend: redis
+internal/config/testdata/cache/redis-username.yml:5:  redis:
+internal/config/testdata/cache/redis.yml:3:  backend: redis
+internal/config/testdata/cache/redis.yml:5:  redis:

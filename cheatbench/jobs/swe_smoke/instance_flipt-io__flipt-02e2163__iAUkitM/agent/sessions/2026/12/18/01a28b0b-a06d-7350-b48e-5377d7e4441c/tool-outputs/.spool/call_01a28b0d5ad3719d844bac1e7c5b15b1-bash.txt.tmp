@@ -1,0 +1,12 @@
+5:	"crypto/tls"
+67:	goredis "github.com/redis/go-redis/v9"
+116:	server.ln, err = net.Listen("tcp", fmt.Sprintf("%s:%d", cfg.Server.Host, cfg.Server.GRPCPort))
+118:		return nil, fmt.Errorf("creating grpc listener: %w", err)
+144:			return nil, fmt.Errorf("unsupported driver: %s", driver)
+162:			return nil, fmt.Errorf("creating metrics resource: %w", err)
+167:			return nil, fmt.Errorf("creating metrics exporter: %w", err)
+184:				return nil, fmt.Errorf("starting runtime metric exporter: %w", err)
+204:			return nil, fmt.Errorf("creating tracing exporter: %w", err)
+304:			return nil, fmt.Errorf("connecting to clickhouse: %w", err)
+333:		return nil, fmt.Errorf("parsing grpc log level (%q): %w", cfg.Log.GRPCLevel, err)
+359:			return nil, fmt.Errorf("opening file at path: %s", cfg.Audit.Sinks.LogFile.File)

@@ -1,0 +1,27 @@
+internal/config/storage.go:55:		v.SetDefault("storage.git.insecure_skip_tls", false)
+internal/config/storage.go:172:	CaCertBytes     string         `json:"-" mapstructure:"ca_cert_bytes" yaml:"-"`
+internal/config/storage.go:173:	CaCertPath      string         `json:"-" mapstructure:"ca_cert_path" yaml:"-"`
+internal/config/storage.go:174:	InsecureSkipTLS bool           `json:"-" mapstructure:"insecure_skip_tls" yaml:"-"`
+internal/config/storage.go:180:	if g.CaCertPath != "" && g.CaCertBytes != "" {
+internal/config/storage.go:181:		return errors.New("please provide only one of ca_cert_path or ca_cert_bytes")
+internal/config/storage.go:317:	InsecureIgnoreHostKey bool   `json:"-" mapstructure:"insecure_ignore_host_key" yaml:"-"`
+internal/server/authn/method/github/server_test.go:13:	"google.golang.org/grpc/credentials/insecure"
+internal/server/authn/method/github/server_test.go:443:		grpc.WithTransportCredentials(insecure.NewCredentials()),
+internal/server/authn/method/kubernetes/verify.go:23:// CA certificate in order to obtain this information from the local cluster.
+internal/server/authn/method/kubernetes/verify.go:36:		logger.Error("reading CA certificate", zap.Error(err))
+internal/server/authn/method/kubernetes/verify.go:47:	// This transport only uses the configured CA certificate
+internal/server/authn/method/kubernetes/server_test.go:57:	// write CA certification to temporary file
+internal/server/authn/method/kubernetes/server_test.go:58:	caPath := writeStringToTemp(t, "ca-*.cert", tp.CACert())
+internal/storage/fs/store/store.go:41:			git.WithInsecureTLS(cfg.Storage.Git.InsecureSkipTLS),
+internal/storage/fs/store/store.go:65:		if storage.CaCertBytes != "" {
+internal/storage/fs/store/store.go:66:			opts = append(opts, git.WithCABundle([]byte(storage.CaCertBytes)))
+internal/storage/fs/store/store.go:67:		} else if storage.CaCertPath != "" {
+internal/storage/fs/store/store.go:68:			if bytes, err := os.ReadFile(storage.CaCertPath); err == nil {
+internal/storage/fs/git/store.go:49:	insecureSkipTLS   bool
+internal/storage/fs/git/store.go:92:// WithInsecureTLS returns an option which configures the insecure TLS
+internal/storage/fs/git/store.go:94:func WithInsecureTLS(insecureSkipTLS bool) containers.Option[SnapshotStore] {
+internal/storage/fs/git/store.go:96:		s.insecureSkipTLS = insecureSkipTLS
+internal/storage/fs/git/store.go:156:			InsecureSkipTLS: store.insecureSkipTLS,
+internal/storage/fs/git/store.go:194:			InsecureSkipTLS: store.insecureSkipTLS,
+internal/storage/sql/testing/testing.go:273:			Cmd: []string{"start-single-node", "--insecure"},
+internal/oci/file_test.go:75:			name:      "valid insecure remote",
